@@ -11,14 +11,11 @@ from .serializers import InquirySerializer, LeadSerializer
 
 logger = logging.getLogger(__name__)
 
-
-# The PDF is bundled with the backend and attached directly to the email.
-# This avoids requiring public file hosting or a separate download domain.
 GUIDE_PDF_PATH = os.path.join(
     os.path.dirname(__file__), 'assets', 'stem-partnership-starter-guide.pdf'
 )
 
-GUIDE_EMAIL_BODY = """\
+GUIDE_EMAIL_BODY = """\\
 Hi {name},
 
 Thanks for requesting the STEM Partnership Starter Guide — it's attached
@@ -37,14 +34,17 @@ Westlands, Nairobi, Kenya
 
 
 class InquiryCreateView(generics.CreateAPIView):
-    """POST /api/inquiries/ — receive and persist a partnership inquiry."""
+    """POST /api/inquiries/ — persist a general STEMForge enquiry."""
     queryset = Inquiry.objects.all()
     serializer_class = InquirySerializer
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        validated_data = {k: v for k, v in serializer.validated_data.items() if k != 'website'}
+        validated_data = {
+            key: value for key, value in serializer.validated_data.items()
+            if key != 'website'
+        }
         inquiry = Inquiry.objects.create(**validated_data)
         self._send_notification_email(inquiry)
         return Response(
@@ -53,22 +53,32 @@ class InquiryCreateView(generics.CreateAPIView):
         )
 
     def _send_notification_email(self, inquiry: Inquiry) -> None:
-        subject = f'New STEMForge partnership inquiry: {inquiry.school_name}'
-        body = (
-            f'A new partnership inquiry was submitted on the STEMForge website.\n\n'
-            f'School: {inquiry.school_name} ({inquiry.school_type})\n'
-            f'Contact: {inquiry.contact_name}, {inquiry.contact_title}\n'
-            f'Phone: {inquiry.phone}\n'
-            f'Email: {inquiry.email}\n'
-            f'Student population: {inquiry.student_population or "—"}\n\n'
-            f'Interested solutions: {", ".join(inquiry.interested_solutions) or "—"}\n'
-            f'Current STEM activities: {inquiry.current_stem or "—"}\n\n'
-            f'Why they want to partner:\n{inquiry.why_partner}\n\n'
-            f'Preferred call time: {inquiry.preferred_time or "—"}\n'
-            f'Additional notes: {inquiry.additional_notes or "—"}\n\n'
-            f'Submitted at: {inquiry.submitted_at}\n'
-            f'(Reference ID: {inquiry.id})'
-        )
+        subject_name = inquiry.school_name or inquiry.organisation_name or inquiry.get_audience_type_display()
+        subject = f'New STEMForge {inquiry.get_audience_type_display().lower()}: {subject_name}'
+        body = "\n".join([
+            'A new enquiry was submitted through the STEMForge website.',
+            '',
+            f'Enquiry type: {inquiry.get_audience_type_display()}',
+            f'School / institution: {inquiry.school_name or "—"}',
+            f'Organisation: {inquiry.organisation_name or "—"}',
+            f'Contact: {inquiry.contact_name}' + (f' — {inquiry.contact_title}' if inquiry.contact_title else ''),
+            f'Phone: {inquiry.phone}',
+            f'Email: {inquiry.email}',
+            f'Learner age / population: {inquiry.student_population or "—"}',
+            f'School type: {inquiry.school_type or "—"}',
+            '',
+            f'Interested solutions: {", ".join(inquiry.interested_solutions) or "—"}',
+            f'Current STEM activities: {inquiry.current_stem or "—"}',
+            '',
+            'Goals / context:',
+            inquiry.why_partner or '—',
+            '',
+            f'Preferred contact time: {inquiry.preferred_time or "—"}',
+            f'Additional notes: {inquiry.additional_notes or "—"}',
+            '',
+            f'Submitted at: {inquiry.submitted_at}',
+            f'(Reference ID: {inquiry.id})',
+        ])
         try:
             send_mail(
                 subject=subject,
@@ -94,12 +104,10 @@ class LeadCreateView(generics.CreateAPIView):
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        validated_data = {k: v for k, v in serializer.validated_data.items() if k != 'website'}
+        validated_data = {key: value for key, value in serializer.validated_data.items() if key != 'website'}
         lead = Lead.objects.create(**validated_data)
-
         self._send_guide_email(lead)
         self._notify_staff(lead)
-
         return Response({'status': 'received', 'id': lead.id}, status=status.HTTP_201_CREATED)
 
     def _send_guide_email(self, lead: Lead) -> None:
@@ -108,21 +116,14 @@ class LeadCreateView(generics.CreateAPIView):
                 raise FileNotFoundError(
                     f'STEM Partnership Starter Guide PDF not found at {GUIDE_PDF_PATH}'
                 )
-
             email = EmailMessage(
                 subject='Your STEM Partnership Starter Guide',
                 body=GUIDE_EMAIL_BODY.format(name=lead.name or 'there'),
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[lead.email],
             )
-
             with open(GUIDE_PDF_PATH, 'rb') as guide_file:
-                email.attach(
-                    'STEMForge-Partnership-Starter-Guide.pdf',
-                    guide_file.read(),
-                    'application/pdf',
-                )
-
+                email.attach('STEMForge-Partnership-Starter-Guide.pdf', guide_file.read(), 'application/pdf')
             email.send(fail_silently=False)
             lead.email_sent = True
             lead.email_error = ''
@@ -142,4 +143,4 @@ class LeadCreateView(generics.CreateAPIView):
                 fail_silently=True,
             )
         except Exception:  # noqa: BLE001
-            logger.exception('Failed to send staff lead notification for lead %s', lead.id)
+            logger.exception('Failed to send staff lead notification email for lead %s', lead.id)
