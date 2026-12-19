@@ -87,6 +87,7 @@ export function ContactPage() {
   );
   return (
     <div className="min-h-screen bg-white dark:bg-neutral-950 pt-28 sm:pt-32 pb-16">
+      <style>{`@keyframes contactStepIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } @media (prefers-reduced-motion: reduce) { .contact-step-motion { animation: none !important; } }`}</style>
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10 sm:mb-14">
           <p className="text-xs tracking-[.2em] uppercase text-neutral-400 dark:text-neutral-500 mb-4">Let’s talk STEM</p>
@@ -102,7 +103,7 @@ export function ContactPage() {
             <div className="h-1 bg-neutral-100 dark:bg-neutral-800 mb-8 overflow-hidden"><div className="h-full bg-neutral-900 dark:bg-neutral-100 transition-all duration-500" style={{ width: `${((step + 1) / totalSteps) * 100}%` }} /></div>
             {error && <div role="alert" className="mb-5 p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 text-sm">{error}</div>}
             <form onSubmit={handleSubmit}>
-              <div className="min-h-[360px] animate-in fade-in duration-300">
+              <div key={step} aria-live="polite" className="min-h-[360px] contact-step-motion" style={{ animation: 'contactStepIn 280ms ease-out' }}>
                 {step === 0 && <fieldset>
                   <legend className="text-2xl sm:text-3xl font-light text-neutral-900 dark:text-neutral-50 mb-2">First, who are you reaching out as?</legend>
                   <p className="text-sm text-neutral-500 mb-7">We’ll tailor the next few questions to you.</p>
