@@ -38,7 +38,7 @@ export function ContactPage() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const audience = form.audience_type;
-  const totalSteps = audience === 'school' ? 4 : 3;
+  const totalSteps = 4;
   const update = (name: keyof ContactForm, value: string) => setForm(prev => ({ ...prev, [name]: value }));
   const toggleProgram = (slug: string) => setForm(prev => ({
     ...prev, interested_solutions: prev.interested_solutions.includes(slug)
