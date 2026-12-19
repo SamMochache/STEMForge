@@ -55,24 +55,30 @@ class InquiryCreateView(generics.CreateAPIView):
     def _send_notification_email(self, inquiry: Inquiry) -> None:
         subject_name = inquiry.school_name or inquiry.organisation_name or inquiry.get_audience_type_display()
         subject = f'New STEMForge {inquiry.get_audience_type_display().lower()}: {subject_name}'
-        body = (
-            f'A new enquiry was submitted through the STEMForge website.\\n\\n'
-            f'Enquiry type: {inquiry.get_audience_type_display()}\\n'
-            f'School / institution: {inquiry.school_name or "—"}\\n'
-            f'Organisation: {inquiry.organisation_name or "—"}\\n'
-            f'Contact: {inquiry.contact_name} {("— " + inquiry.contact_title) if inquiry.contact_title else ""}\\n'
-            f'Phone: {inquiry.phone}\\n'
-            f'Email: {inquiry.email}\\n'
-            f'Learner age / population: {inquiry.student_population or "—"}\\n'
-            f'School type: {inquiry.school_type or "—"}\\n\\n'
-            f'Interested solutions: {", ".join(inquiry.interested_solutions) or "—"}\\n'
-            f'Current STEM activities: {inquiry.current_stem or "—"}\\n\\n'
-            f'Goals / context:\\n{inquiry.why_partner or "—"}\\n\\n'
-            f'Preferred contact time: {inquiry.preferred_time or "—"}\\n'
-            f'Additional notes: {inquiry.additional_notes or "—"}\\n\\n'
-            f'Submitted at: {inquiry.submitted_at}\\n'
-            f'(Reference ID: {inquiry.id})'
-        )
+        body = "\n".join([
+            'A new enquiry was submitted through the STEMForge website.',
+            '',
+            f'Enquiry type: {inquiry.get_audience_type_display()}',
+            f'School / institution: {inquiry.school_name or "—"}',
+            f'Organisation: {inquiry.organisation_name or "—"}',
+            f'Contact: {inquiry.contact_name}' + (f' — {inquiry.contact_title}' if inquiry.contact_title else ''),
+            f'Phone: {inquiry.phone}',
+            f'Email: {inquiry.email}',
+            f'Learner age / population: {inquiry.student_population or "—"}',
+            f'School type: {inquiry.school_type or "—"}',
+            '',
+            f'Interested solutions: {", ".join(inquiry.interested_solutions) or "—"}',
+            f'Current STEM activities: {inquiry.current_stem or "—"}',
+            '',
+            'Goals / context:',
+            inquiry.why_partner or '—',
+            '',
+            f'Preferred contact time: {inquiry.preferred_time or "—"}',
+            f'Additional notes: {inquiry.additional_notes or "—"}',
+            '',
+            f'Submitted at: {inquiry.submitted_at}',
+            f'(Reference ID: {inquiry.id})',
+        ])
         try:
             send_mail(
                 subject=subject,
