@@ -3,8 +3,8 @@ import React, {
   useCallback,
   useContext,
   useEffect,
-  useState } from
-'react';
+  useState
+} from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -20,19 +20,24 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggleTheme: () => {}
 });
 
-const getInitialTheme = (): Theme => {
-  if (typeof window === 'undefined') return 'light';
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') return stored;
-  } catch {
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  // Keep the first client render identical to the server-rendered HTML.
+  const [theme, setTheme] = useState<Theme>('light');
 
-    // Storage may be unavailable; fall back to the system preference.
-  }return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
+  useEffect(() => {
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Storage may be unavailable; use the system preference.
+    }
 
-export function ThemeProvider({ children }: {children: React.ReactNode;}) {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+    const initialTheme = stored === 'light' || stored === 'dark'
+      ? stored
+      : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+    setTheme(initialTheme);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -41,11 +46,10 @@ export function ThemeProvider({ children }: {children: React.ReactNode;}) {
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {
+      // The theme remains applied even when storage is unavailable.
+    }
+  }, [theme]);
 
-      // Ignore storage failures — the class is already applied.
-    }}, [theme]);
-
-  // Follow the system preference until the visitor makes an explicit choice.
   useEffect(() => {
     let stored: string | null = null;
     try {
@@ -53,24 +57,25 @@ export function ThemeProvider({ children }: {children: React.ReactNode;}) {
     } catch {
       stored = null;
     }
-    if (stored) return;
+    if (stored === 'light' || stored === 'dark') return;
 
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = (event: MediaQueryListEvent) =>
-    setTheme(event.matches ? 'dark' : 'light');
+    const handler = (event: MediaQueryListEvent) => {
+      setTheme(event.matches ? 'dark' : 'light');
+    };
     media.addEventListener('change', handler);
     return () => media.removeEventListener('change', handler);
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => prev === 'dark' ? 'light' : 'dark');
+    setTheme((previous) => previous === 'dark' ? 'light' : 'dark');
   }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
-    </ThemeContext.Provider>);
-
+    </ThemeContext.Provider>
+  );
 }
 
 export const useTheme = () => useContext(ThemeContext);
