@@ -4,12 +4,12 @@ import {
   Routes,
   Route,
   Navigate,
-  useLocation } from
-'react-router-dom';
+  useLocation
+} from 'react-router-dom';
+import { StaticRouter } from 'react-router-dom/server';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
-
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { AgePage } from './pages/AgePage';
@@ -54,7 +54,6 @@ function AppContent() {
       <ScrollToTop />
       <Seo />
       <Navigation scrolled={scrolled} />
-
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -77,18 +76,19 @@ function AppContent() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-
       <Footer />
-    </div>);
-
+    </div>
+  );
 }
 
-export function App() {
-  return (
+export function App({ staticLocation }: { staticLocation?: string }) {
+  const content = (
     <ThemeProvider>
-      <Router>
-        <AppContent />
-      </Router>
-    </ThemeProvider>);
+      <AppContent />
+    </ThemeProvider>
+  );
 
+  return staticLocation !== undefined
+    ? <StaticRouter location={staticLocation}>{content}</StaticRouter>
+    : <Router>{content}</Router>;
 }
