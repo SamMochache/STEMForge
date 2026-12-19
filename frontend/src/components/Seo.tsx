@@ -3,26 +3,69 @@ import { useLocation } from 'react-router-dom';
 import { getProgramBySlug } from '../data/programs';
 import { getBlogPostBySlug } from '../data/blogPosts';
 
-// Vercel redirects the apex domain to www; keep all SEO URLs on the final host.
+// Keep canonical URLs on the final www host used by the production domain.
 const SITE_URL = 'https://www.stemforge.co.ke';
-const DEFAULT_TITLE = 'STEMForge | Practical STEM, AI & Innovation Education for Schools';
-const DEFAULT_DESCRIPTION = 'STEMForge helps schools equip students with practical AI, coding, robotics, and entrepreneurship skills through project-based STEM education.';
+const DEFAULT_TITLE = 'STEMForge Kenya | Coding, AI, Robotics & Technology Education';
+const DEFAULT_DESCRIPTION = 'Explore practical coding, AI, robotics and technology education in Kenya. STEMForge partners with schools on hands-on programmes that build future-ready skills.';
 
 const routeMeta: Record<string, { title: string; description: string }> = {
   '/': { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
-  '/about': { title: 'About STEMForge | Practical STEM Education', description: 'Learn about STEMForge and our approach to practical, project-based STEM and technology education for schools.' },
-  '/age': { title: 'Learning by Age | STEMForge', description: 'Explore STEMForge learning pathways designed around student age, readiness, and practical technology skills.' },
-  '/programs': { title: 'STEM Programs for Schools | STEMForge', description: 'Explore STEMForge programs in AI literacy, coding, robotics, and innovation for secondary school students.' },
-  '/resources': { title: 'STEM Resources for Schools | STEMForge', description: 'Practical STEM, AI, technology, and education resources for students, teachers, and school leaders.' },
-  '/journal': { title: 'STEMForge Journal | AI, Education & Future Skills', description: 'Insights from STEMForge on AI literacy, entrepreneurship, education, future skills, and practical STEM learning.' },
-  '/contact': { title: 'Contact STEMForge | Partner With Us', description: 'Contact STEMForge to discuss school partnerships, STEM programs, practical technology education, and training.' },
-  '/faq': { title: 'Frequently Asked Questions | STEMForge', description: 'Answers to common questions about STEMForge programs, school partnerships, delivery, and student learning.' },
-  '/press': { title: 'Press & Media | STEMForge', description: 'STEMForge press, media information, and organizational resources.' },
-  '/terms': { title: 'Terms of Use | STEMForge', description: 'Terms governing use of the STEMForge website and services.' },
-  '/privacy': { title: 'Privacy Policy | STEMForge', description: 'How STEMForge handles information submitted through this website.' },
-  '/cookies': { title: 'Cookie Policy | STEMForge', description: 'Information about cookies and similar technologies used by STEMForge.' },
-  '/report-abuse': { title: 'Report Abuse | STEMForge', description: 'Report security, abuse, or harmful content concerns to STEMForge.' },
-  '/sitemap': { title: 'Site Map | STEMForge', description: 'Browse the main pages and resources available on the STEMForge website.' },
+  '/about': {
+    title: 'About STEMForge | Technology & STEM Education in Kenya',
+    description: 'Discover STEMForge’s approach to practical technology education, coding, artificial intelligence, robotics and innovation for schools in Kenya.'
+  },
+  '/age': {
+    title: 'Technology Learning Pathways for Students | STEMForge Kenya',
+    description: 'Explore age-aware learning pathways in coding, AI, robotics and technology, designed to help students build practical skills and confidence.'
+  },
+  '/programs': {
+    title: 'Coding, AI & Robotics Programmes for Schools in Kenya | STEMForge',
+    description: 'Explore school-based programmes in coding, Python, software development, AI literacy, robotics, physical computing and entrepreneurship across Kenya.'
+  },
+  '/resources': {
+    title: 'Coding, AI & STEM Learning Resources | STEMForge Kenya',
+    description: 'Explore practical learning resources on programming, artificial intelligence, robotics, computing, digital skills and technology education.'
+  },
+  '/journal': {
+    title: 'Technology, Coding & AI Education Insights | STEMForge Journal',
+    description: 'Read insights on coding education, artificial intelligence, robotics, digital skills, STEM learning and the future of technology in Kenya.'
+  },
+  '/contact': {
+    title: 'Contact STEMForge | School Coding, AI & Robotics Partnerships',
+    description: 'Talk to STEMForge about coding classes, AI literacy, robotics programmes, technology training and practical STEM partnerships for your school in Kenya.'
+  },
+  '/faq': {
+    title: 'STEMForge FAQs | Coding, AI & Robotics Programmes in Kenya',
+    description: 'Find answers about STEMForge school programmes, coding and AI learning, robotics activities, delivery, student age groups and partnerships.'
+  },
+  '/press': {
+    title: 'STEMForge Press & Media | Kenya Technology Education',
+    description: 'Find official STEMForge information and media resources about practical STEM, coding, AI, robotics and technology education in Kenya.'
+  },
+  '/terms': { title: 'Terms of Use | STEMForge Kenya', description: 'Read the terms governing access to and use of the STEMForge website.' },
+  '/privacy': { title: 'Privacy Policy | STEMForge Kenya', description: 'Read how STEMForge handles information submitted through its website and contact forms.' },
+  '/cookies': { title: 'Cookie Policy | STEMForge Kenya', description: 'Learn about cookies and similar technologies used on the STEMForge website.' },
+  '/report-abuse': { title: 'Report Abuse | STEMForge Kenya', description: 'Report security, abuse or harmful-content concerns relating to the STEMForge website.' },
+  '/sitemap': { title: 'Website Sitemap | STEMForge Kenya', description: 'Browse STEMForge pages covering school programmes, coding, AI, robotics, resources and contact information.' }
+};
+
+const programMeta: Record<string, { title: string; description: string }> = {
+  'ai-literacy': {
+    title: 'AI Literacy & Artificial Intelligence for Schools | STEMForge',
+    description: 'A practical AI literacy programme for students aged 14–18. Explore generative AI, prompt engineering, data literacy, responsible AI and prototype development.'
+  },
+  'coding-development': {
+    title: 'Coding & Software Development for Students | STEMForge Kenya',
+    description: 'Build practical programming skills through Python, web development, full-stack coding, version control and deployable software projects for students.'
+  },
+  'robotics-physical-computing': {
+    title: 'Robotics, Arduino & Physical Computing for Schools | STEMForge',
+    description: 'Hands-on robotics education using Arduino, microcontrollers, sensors, automation and prototyping. Students build and test working robotic systems.'
+  },
+  'innovation-entrepreneurship': {
+    title: 'Innovation & Entrepreneurship Programme for Students | STEMForge',
+    description: 'Students practise design thinking, business model validation, customer discovery and venture creation through practical entrepreneurship projects.'
+  }
 };
 
 function setMeta(name: string, content: string) {
@@ -58,11 +101,10 @@ export function Seo() {
     const journalMatch = path.match(/^\/journal\/([^/]+)$/);
     const program = programMatch ? getProgramBySlug(programMatch[1]) : undefined;
     const post = journalMatch ? getBlogPostBySlug(journalMatch[1]) : undefined;
-
     const isNotFound = !program && !post && !routeMeta[path];
 
     const meta = program
-      ? { title: program.title + ' | STEMForge', description: program.summary }
+      ? programMeta[program.slug] || { title: program.title + ' | STEMForge Kenya', description: program.summary }
       : post
         ? { title: post.title + ' | STEMForge Journal', description: post.excerpt }
         : routeMeta[path] || { title: 'Page Not Found | STEMForge', description: 'The requested STEMForge page could not be found.' };
@@ -83,12 +125,66 @@ export function Seo() {
     setMeta('twitter:image', SITE_URL + '/ceo.png');
     if (!isNotFound) setCanonical(url);
 
+    const organization = {
+      '@type': 'Organization',
+      '@id': SITE_URL + '/#organization',
+      name: 'STEMForge',
+      url: SITE_URL,
+      logo: SITE_URL + '/stemforge.svg',
+      areaServed: { '@type': 'Country', name: 'Kenya' },
+      knowsAbout: [
+        'STEM education',
+        'Computer programming',
+        'Python programming',
+        'Software development',
+        'Artificial intelligence',
+        'AI literacy',
+        'Responsible artificial intelligence',
+        'Robotics',
+        'Arduino',
+        'Physical computing',
+        'Automation',
+        'Entrepreneurship education',
+        'Digital skills'
+      ]
+    };
+
     const graph: Record<string, unknown>[] = [
-      { '@type': 'Organization', '@id': SITE_URL + '/#organization', name: 'STEMForge', url: SITE_URL, logo: SITE_URL + '/stemforge.svg' },
-      { '@type': 'WebSite', '@id': SITE_URL + '/#website', name: 'STEMForge', url: SITE_URL, publisher: { '@id': SITE_URL + '/#organization' } },
+      organization,
+      {
+        '@type': 'WebSite',
+        '@id': SITE_URL + '/#website',
+        name: 'STEMForge',
+        url: SITE_URL,
+        inLanguage: 'en-KE',
+        publisher: { '@id': SITE_URL + '/#organization' }
+      }
     ];
-    if (program) graph.push({ '@type': 'Course', name: program.title, description: program.summary, url, provider: { '@type': 'Organization', name: 'STEMForge', url: SITE_URL }, educationalLevel: program.age_range });
-    if (post) graph.push({ '@type': 'Article', headline: post.title, description: post.excerpt, datePublished: post.published_at, dateModified: post.published_at, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: 'STEMForge', url: SITE_URL } });
+
+    if (program) {
+      graph.push({
+        '@type': 'Course',
+        name: program.title,
+        description: programMeta[program.slug]?.description || program.summary,
+        url,
+        provider: { '@id': SITE_URL + '/#organization' },
+        educationalLevel: program.age_range,
+        inLanguage: 'en'
+      });
+    }
+
+    if (post) {
+      graph.push({
+        '@type': 'Article',
+        headline: post.title,
+        description: post.excerpt,
+        datePublished: post.published_at,
+        dateModified: post.published_at,
+        mainEntityOfPage: url,
+        publisher: { '@id': SITE_URL + '/#organization' }
+      });
+    }
+
     setJsonLd({ '@context': 'https://schema.org', '@graph': graph });
   }, [pathname]);
 
