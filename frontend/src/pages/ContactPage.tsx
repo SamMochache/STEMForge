@@ -178,7 +178,11 @@ export function ContactPage() {
               <h2 className="text-xs tracking-widest uppercase text-neutral-400 dark:text-neutral-500 mb-5">Prefer a direct conversation?</h2>
               <div className="space-y-4">
                 <a href="tel:+254740532120" className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100"><PhoneIcon size={16} /> +254 740 532 120</a>
+                <a href="mailto:info@stemforge.co.ke" className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 break-all"><MailIcon size={16} /> info@stemforge.co.ke</a>
                 <a href="mailto:admissions@stemforge.co.ke" className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 break-all"><MailIcon size={16} /> admissions@stemforge.co.ke</a>
+                <a href="mailto:partnerships@stemforge.co.ke" className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 break-all"><MailIcon size={16} /> partnerships@stemforge.co.ke</a>
+                <a href="mailto:support@stemforge.co.ke" className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 break-all"><MailIcon size={16} /> support@stemforge.co.ke</a>
+                <a href="mailto:hello@stemforge.co.ke" className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 break-all"><MailIcon size={16} /> hello@stemforge.co.ke</a>
                 <p className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400"><MapPinIcon size={16} /> Westlands, Nairobi, Kenya</p>
                 <p className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400"><ClockIcon size={16} /> Response within 48 hours</p>
               </div>
