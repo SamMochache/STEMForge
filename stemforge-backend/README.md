@@ -167,13 +167,15 @@ For the spam protection in `views.py`/`serializers.py` to do anything, add a hid
 
 The footer newsletter form uses the Django API and stores addresses in the `NewsletterSubscriber` table.
 
-- `POST /api/newsletter/subscribe/` saves a pending subscription and sends a confirmation email.
-- `GET /api/newsletter/confirm/?token=...` confirms the address. Confirmation links expire after 48 hours.
-- `GET /api/newsletter/unsubscribe/?token=...` deactivates the subscription.
-- Subscriber records are visible in Django Admin under **Newsletter subscribers**.
-- Duplicate active subscriptions are handled without creating duplicate rows.
+- `POST /api/newsletter/subscribe/` validates the email and explicit consent, then activates the subscription immediately. No inbox confirmation step is required.
+- The footer displays an inline success or error message; visitors remain on STEMForge.
+- A short welcome email is sent after subscribing. It explains the newsletter topics and includes a secure unsubscribe link.
+- `POST /api/newsletter/unsubscribe/` deactivates a subscription after the visitor confirms on the branded website page.
+- Existing confirmation links remain supported and redirect to a branded STEMForge status page instead of the Django REST Framework browser.
+- Existing direct unsubscribe links remain supported and redirect to the branded status page.
+- Subscriber records, including the consent timestamp, are visible in Django Admin under **Newsletter subscribers**.
 
-The confirmation and unsubscribe links are signed by Django; keep `DJANGO_SECRET_KEY` private and stable. Newsletter email delivery uses the same SMTP settings as the inquiry notifications.
+Unsubscribe tokens are signed by Django; keep `DJANGO_SECRET_KEY` private and stable. Newsletter email delivery uses the same SMTP settings as the inquiry notifications. Newsletter campaigns are not sent automatically: STEMForge must prepare and send each campaign through a future publishing/email workflow.
 
 ## Neon and Vercel environment variables
 
@@ -191,6 +193,7 @@ In the Vercel project that deploys `stemforge-backend`, open **Settings → Envi
 - `DJANGO_ALLOWED_HOSTS` — include the deployed API hostname.
 - `CORS_ALLOWED_ORIGINS` — `https://www.stemforge.co.ke,https://stemforge.co.ke`.
 - `PUBLIC_API_URL` — the public base URL of the deployed Django API, e.g. `https://api.stemforge.co.ke`.
+- `PUBLIC_FRONTEND_URL` — the public website URL used for branded newsletter status and unsubscribe pages, e.g. `https://www.stemforge.co.ke`.
 - `EMAIL_BACKEND` — `smtp`.
 - `EMAIL_HOST` — `smtp.zoho.com`.
 - `EMAIL_PORT` — `587`.
@@ -226,4 +229,4 @@ For a Vercel deployment, run migrations from a trusted local/CI environment usin
 
 ### 5. Test the flow
 
-Subscribe with an email address you control. The form should say that a confirmation email has been sent. Open the email and click the confirmation link; the record should then show **confirmed** and **active** in Django Admin. Use the unsubscribe link in the welcome email to test opt-out.
+Subscribe with an email address you control. The form should show an inline success message without requiring the visitor to open their inbox. The record should show **confirmed** and **active** in Django Admin, with a consent timestamp. Open the welcome email's unsubscribe link, review the branded page, and confirm the unsubscribe action.
