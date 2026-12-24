@@ -106,40 +106,41 @@ export function Footer() {
               </p>
             </div>
             <div className="md:self-center">
-              {subscribed ?
-              <p className="flex items-center gap-3 text-sm text-neutral-300">
+              {subscribed ? (
+                <p className="flex items-center gap-3 text-sm text-neutral-300">
                   <span className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
                     <CheckIcon size={16} aria-hidden="true" />
                   </span>
                   {subscribeMessage || 'Check your inbox to confirm your subscription.'}
-                </p> :
-
-              <form
-                onSubmit={handleSubscribe}
-                className="flex flex-col sm:flex-row gap-2 w-full">
-                
+                </p>
+              ) : (
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex flex-col sm:flex-row gap-2 w-full"
+                >
                   <label htmlFor="footer-email" className="sr-only">
                     Email address
                   </label>
                   <input
-                  id="footer-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="your@email.com"
-                  className="flex-1 min-w-0 w-full bg-neutral-800 border border-neutral-700 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 transition-colors" />
-                
+                    id="footer-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="your@email.com"
+                    className="flex-1 min-w-0 w-full bg-neutral-800 border border-neutral-700 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 transition-colors"
+                  />
                   <button
-                  type="submit"
-                  disabled={submitting}
-                  className="flex-shrink-0 bg-blue-600 hover:bg-blue-700 px-6 py-3 transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
-                  
+                    type="submit"
+                    disabled={submitting}
+                    className="flex-shrink-0 bg-blue-600 hover:bg-blue-700 px-6 py-3 transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
                     <span className="text-sm tracking-wide">{submitting ? 'Submitting…' : 'Subscribe'}</span>
                     <ArrowRightIcon size={14} aria-hidden="true" />
                   </button>
                 </form>
-                {subscribeError && <p role="alert" className="mt-3 text-sm text-red-400">{subscribeError}</p>}
+              )}
+              {subscribeError && <p role="alert" className="mt-3 text-sm text-red-400">{subscribeError}</p>}
             </div>
           </div>
         </div>
