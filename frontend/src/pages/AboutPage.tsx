@@ -173,7 +173,9 @@ export function AboutPage() {
                 src="ceo.png"
                 alt="Sam Mochache, Founder of STEMForge"
                 className="w-full h-full object-cover"
-                loading="lazy" />
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"/>
               
             </div>
             <div className="mt-4 md:mt-0 md:absolute md:-bottom-6 md:-left-6 bg-neutral-900 text-white p-5 sm:p-6 md:max-w-xs">
