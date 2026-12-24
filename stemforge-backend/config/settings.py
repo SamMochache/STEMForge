@@ -183,7 +183,7 @@ else:
     # instead of sending them, so nothing breaks if SMTP isn't configured yet.
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'info@stemforge.co.ke')\n\n# Public base URL of the deployed Django API, used to create email links.\nPUBLIC_API_URL = os.environ.get('PUBLIC_API_URL', '').rstrip('/')
 
 # Where inquiry notification emails get sent. Comma-separated list so you
 # can send to admissions@ and support@ at once.
