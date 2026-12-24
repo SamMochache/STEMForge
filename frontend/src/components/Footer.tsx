@@ -1,4 +1,4 @@
-import React, { useState } from 'react';\n\nconst NEWSLETTER_API_URL = import.meta.env.VITE_NEWSLETTER_API_URL || 'http://127.0.0.1:8000/api/newsletter/subscribe/';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   MailIcon,
@@ -11,6 +11,8 @@ import {
   ArrowRightIcon,
   CheckIcon } from
 'lucide-react';
+
+const NEWSLETTER_API_URL = import.meta.env.VITE_NEWSLETTER_API_URL || 'http://127.0.0.1:8000/api/newsletter/subscribe/';
 
 const footerSections = [
 {
@@ -61,12 +63,34 @@ const socialLinks = [
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);\n  const [submitting, setSubmitting] = useState(false);\n  const [subscribeMessage, setSubscribeMessage] = useState('');\n  const [subscribeError, setSubscribeError] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [subscribeMessage, setSubscribeMessage] = useState('');
+  const [subscribeError, setSubscribeError] = useState('');
 
-  const handleSubscribe = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubscribe = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubscribed(true);
-    setEmail('');
+    setSubmitting(true);
+    setSubscribeError('');
+    setSubscribeMessage('');
+    try {
+      const response = await fetch(NEWSLETTER_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.message || 'We could not process your subscription. Please try again.');
+      }
+      setSubscribed(true);
+      setSubscribeMessage(payload.message || 'Check your inbox to confirm your subscription.');
+      setEmail('');
+    } catch (error) {
+      setSubscribeError(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -108,12 +132,14 @@ export function Footer() {
                 
                   <button
                   type="submit"
+                  disabled={submitting}
                   className="flex-shrink-0 bg-blue-600 hover:bg-blue-700 px-6 py-3 transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
                   
                     <span className="text-sm tracking-wide">{submitting ? 'Submitting…' : 'Subscribe'}</span>
                     <ArrowRightIcon size={14} aria-hidden="true" />
                   </button>
                 </form>
+                {subscribeError && <p role="alert" className="mt-3 text-sm text-red-400">{subscribeError}</p>}
               }
             </div>
           </div>
