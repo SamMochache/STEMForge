@@ -12,7 +12,7 @@ import {
   CheckIcon } from
 'lucide-react';
 
-const NEWSLETTER_API_URL = import.meta.env.VITE_NEWSLETTER_API_URL || 'http://127.0.0.1:8000/api/newsletter/subscribe/';
+const NEWSLETTER_API_URL = import.meta.env.VITE_NEWSLETTER_API_URL || 'https://api.stemforge.co.ke/api/newsletter/subscribe/';
 
 const footerSections = [
 {
