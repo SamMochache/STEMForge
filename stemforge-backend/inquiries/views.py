@@ -5,7 +5,6 @@ from django.conf import settings
 from django.core.mail import send_mail, EmailMessage
 from django.core import signing
 from django.utils import timezone
-from django.conf import settings
 from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
 from rest_framework import generics, status
