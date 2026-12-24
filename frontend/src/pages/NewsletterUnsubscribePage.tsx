@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { CheckCircle2Icon, AlertCircleIcon } from 'lucide-react';
+import { CheckCircle2Icon } from 'lucide-react';
 
 const UNSUBSCRIBE_API_URL = 'https://api.stemforge.co.ke/api/newsletter/unsubscribe/';
 
