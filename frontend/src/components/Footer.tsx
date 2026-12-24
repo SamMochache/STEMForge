@@ -258,7 +258,7 @@ export function Footer() {
 
             <div className="border-t border-neutral-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
               <p className="text-neutral-500 text-xs text-center md:text-left">
-                © {currentYear} STEMForge Academy. All rights reserved. | Est. 2024
+                © {currentYear} STEMForge. All rights reserved.
               </p>
               <div className="flex gap-4 sm:gap-6 text-xs flex-wrap justify-center">
                 <Link

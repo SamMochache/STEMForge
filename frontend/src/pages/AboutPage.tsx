@@ -18,7 +18,7 @@ const VALUES = [
   icon: TargetIcon,
   title: 'Innovation',
   description:
-  'We believe technology should be built, not just consumed. Every student leaves with something they created—from AI prototypes to revenue-generating ventures.',
+  'We believe technology should be built, not just consumed. Students learn by making practical projects, from code and robotics builds to AI-supported prototypes.',
   detail:
   'Our curriculum is project-first. Theory serves practice, not the other way around. Students don\u2019t learn about Python; they deploy applications. They don\u2019t study robotics; they build autonomous systems.'
 },
@@ -26,7 +26,7 @@ const VALUES = [
   icon: LightbulbIcon,
   title: 'Entrepreneurship',
   description:
-  'Real ventures, real customers, real revenue. We teach the mindset of building, not just the skills.',
+  'Students explore how ideas become useful products and services through basic business planning, testing and presentation.',
   detail:
   'Students launch micro-ventures with actual market validation. They learn that failure is data, that iteration is strategy, and that the best business plans are the ones that survive contact with reality.'
 },
@@ -51,89 +51,60 @@ const VALUES = [
 const DIFFERENTIATORS = [
 {
   icon: ZapIcon,
-  title: 'AI-Native, Not AI-Aware',
+  title: 'Practical AI Literacy',
   description:
   'Students don\u2019t just learn about AI—they build with AI. Every module integrates generative tools, automation, and data literacy.'
 },
 {
   icon: RocketIcon,
-  title: 'Entrepreneurship as Pedagogy',
+  title: 'Learning Through Enterprise',
   description:
-  'Students launch real ventures, not hypothetical projects. Revenue, customers, failure, iteration.'
+  'Students explore problems, develop ideas, test solutions and learn how to communicate their value.'
 },
 {
   icon: ShieldIcon,
-  title: 'Classical Liberal Foundations',
+  title: 'Independent Thinking and Responsible Innovation',
   description:
-  'We connect innovation to freedom, property rights to progress, and voluntary exchange to prosperity.'
+  'We encourage students to think critically, consider technology’s impact and understand the responsibilities involved in creating new solutions.'
 },
 {
   icon: HeartIcon,
-  title: 'Measurable Human Flourishing',
+  title: 'Learning Through Projects',
   description:
-  'Outcomes tracked: critical thinking growth, venture creation, AI competency portfolios, civic engagement.'
+  'Students build and present projects that demonstrate their understanding, creativity and problem-solving.'
 },
 {
   icon: AwardIcon,
-  title: 'Selective Partnership',
+  title: 'Focused School Partnerships',
   description:
-  'We limit new partners to ensure quality. Our facilitators are trained, vetted, and continuously developed.'
+  'We work with schools to understand their needs and plan programmes that fit their learners, timetable and resources.'
 }];
 
 
 const MILESTONES = [
 {
-  year: '2024',
-  quarter: 'Q3',
-  event:
-  'STEMForge founded. Mission defined: make world-class STEM education accessible to every African school.',
-  highlight: false
-},
-{
-  year: '2024',
-  quarter: 'Q4',
-  event: 'Curriculum framework designed. Partnership model validated with 3 Nairobi schools.',
-  highlight: false
-},
-{
-  year: '2025',
-  quarter: 'Q1',
-  event: 'Platform development begins. AI-assisted learning environment prototyped.',
-  highlight: false
-},
-{
-  year: '2025',
-  quarter: 'Q2',
-  event:
-  'First facilitator cohort trained. 12 educators across Nairobi equipped for in-school delivery.',
-  highlight: false
-},
-{
-  year: '2025',
-  quarter: 'Q3',
-  event:
-  'Beta programs launch. 200+ students across 4 institutions begin AI Literacy and Coding pathways.',
+  year: '2026',
+  quarter: 'Foundation',
+  event: 'STEMForge established with a focus on practical science, technology, engineering and mathematics education for schools.',
   highlight: true
 },
 {
-  year: '2025',
-  quarter: 'Q4',
-  event: 'Student outcomes measured. 94% competency improvement in problem-solving assessments.',
+  year: '2026',
+  quarter: 'Programme development',
+  event: 'The programme model takes shape around coding, robotics, AI literacy and entrepreneurship, with learning designed around practical projects.',
   highlight: false
 },
 {
   year: '2026',
-  quarter: 'Q1',
-  event:
-  'Platform v1.0 released. Full assessment dashboards, progress tracking, and partner portal live.',
+  quarter: 'School partnership model',
+  event: 'STEMForge develops an approach for working alongside schools, with structured programmes, facilitator support and progress reporting.',
   highlight: false
 },
 {
   year: '2026',
-  quarter: 'Q2',
-  event:
-  'Pilot partnerships open. Selective expansion to 10 institutions. Applications reviewed on rolling basis.',
-  highlight: true
+  quarter: 'Website and enquiries',
+  event: 'The STEMForge website and contact channels are established so schools and partners can explore the programmes and make enquiries.',
+  highlight: false
 }];
 
 
