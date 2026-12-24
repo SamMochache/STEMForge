@@ -63,3 +63,20 @@ class Lead(models.Model):
 
     def __str__(self):
         return f'{self.email} — {self.source} ({self.submitted_at:%Y-%m-%d})'
+
+
+class NewsletterSubscriber(models.Model):
+    """A visitor who explicitly opted in to STEMForge newsletter updates."""
+
+    email = models.EmailField(unique=True)
+    is_confirmed = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+    subscribed_at = models.DateTimeField(auto_now_add=True)
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    unsubscribed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-subscribed_at"]
+
+    def __str__(self):
+        return self.email

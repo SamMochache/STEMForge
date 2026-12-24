@@ -3,10 +3,14 @@ import os
 
 from django.conf import settings
 from django.core.mail import send_mail, EmailMessage
+from django.core import signing
+from django.utils import timezone
+from rest_framework.permissions import AllowAny
+from rest_framework.views import APIView
 from rest_framework import generics, status
 from rest_framework.response import Response
 
-from .models import Inquiry, Lead
+from .models import Inquiry, Lead, NewsletterSubscriber
 from .serializers import InquirySerializer, LeadSerializer
 
 logger = logging.getLogger(__name__)
@@ -144,3 +148,142 @@ class LeadCreateView(generics.CreateAPIView):
             )
         except Exception:  # noqa: BLE001
             logger.exception('Failed to send staff lead notification email for lead %s', lead.id)
+
+
+
+NEWSLETTER_TOKEN_SALT = "stemforge.newsletter.email-confirmation"
+NEWSLETTER_TOKEN_MAX_AGE = 60 * 60 * 48
+
+
+class NewsletterSubscribeView(APIView):
+    """POST /api/newsletter/subscribe/ — create a pending opt-in and email confirmation."""
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        from rest_framework import serializers
+
+        email = serializers.EmailField().run_validation(request.data.get("email", ""))
+        email = email.strip().lower()
+        subscriber, created = NewsletterSubscriber.objects.get_or_create(
+            email=email,
+            defaults={"is_active": True, "is_confirmed": False},
+        )
+
+        if subscriber.is_confirmed and subscriber.is_active:
+            return Response(
+                {"status": "already_subscribed", "message": "This address is already subscribed."},
+                status=status.HTTP_200_OK,
+            )
+
+        if not subscriber.is_active:
+            subscriber.is_active = True
+            subscriber.is_confirmed = False
+            subscriber.unsubscribed_at = None
+            subscriber.save(update_fields=["is_active", "is_confirmed", "unsubscribed_at"])
+
+        token = signing.dumps({"email": email, "purpose": "confirm"}, salt=NEWSLETTER_TOKEN_SALT)
+        base_url = getattr(settings, "PUBLIC_API_URL", "").rstrip("/")
+        if not base_url:
+            base_url = request.build_absolute_uri("/").rstrip("/")
+        confirmation_url = f"{base_url}/api/newsletter/confirm/?token={token}"
+
+        try:
+            send_mail(
+                subject="Confirm your STEMForge newsletter subscription",
+                message=(
+                    "Thanks for your interest in STEMForge updates.\n\n"
+                    "Please confirm your subscription using this link (valid for 48 hours):\n"
+                    f"{confirmation_url}\n\n"
+                    "If you did not request this, you can ignore this email."
+                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[email],
+                fail_silently=False,
+            )
+        except Exception:
+            logger.exception("Could not send newsletter confirmation to %s", email)
+            return Response(
+                {"status": "email_failed", "message": "We could not send the confirmation email. Please try again later."},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+
+        return Response(
+            {"status": "confirmation_sent", "message": "Check your inbox to confirm your subscription."},
+            status=status.HTTP_202_ACCEPTED,
+        )
+
+
+class NewsletterConfirmView(APIView):
+    """GET /api/newsletter/confirm/?token=... — confirm a newsletter subscription."""
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        token = request.query_params.get("token", "")
+        try:
+            payload = signing.loads(
+                token, salt=NEWSLETTER_TOKEN_SALT, max_age=NEWSLETTER_TOKEN_MAX_AGE
+            )
+            if payload.get("purpose") != "confirm":
+                raise signing.BadSignature("Wrong token purpose")
+            email = payload["email"]
+            subscriber = NewsletterSubscriber.objects.get(email=email)
+        except (signing.BadSignature, signing.SignatureExpired, KeyError, NewsletterSubscriber.DoesNotExist):
+            return Response(
+                {"status": "invalid_or_expired", "message": "This confirmation link is invalid or has expired. Please subscribe again."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if not subscriber.is_active:
+            return Response({"status": "unsubscribed", "message": "This subscription is no longer active."})
+
+        subscriber.is_confirmed = True
+        subscriber.confirmed_at = timezone.now()
+        subscriber.save(update_fields=["is_confirmed", "confirmed_at"])
+        unsubscribe_token = signing.dumps(
+            {"email": email, "purpose": "unsubscribe"}, salt=NEWSLETTER_TOKEN_SALT
+        )
+        base_url = getattr(settings, "PUBLIC_API_URL", "").rstrip("/")
+        unsubscribe_url = f"{base_url}/api/newsletter/unsubscribe/?token={unsubscribe_token}"
+        try:
+            send_mail(
+                subject="You're subscribed to STEMForge updates",
+                message=(
+                    "Your STEMForge newsletter subscription is confirmed.\n\n"
+                    "We'll send occasional updates about programmes, school partnerships and STEM education.\n\n"
+                    f"To unsubscribe at any time, use this link:\n{unsubscribe_url}"
+                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[email],
+                fail_silently=False,
+            )
+        except Exception:
+            logger.exception("Could not send newsletter welcome email to %s", email)
+
+        return Response({"status": "confirmed", "message": "Your STEMForge newsletter subscription is confirmed."})
+
+
+class NewsletterUnsubscribeView(APIView):
+    """GET /api/newsletter/unsubscribe/?token=... — unsubscribe from updates."""
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        token = request.query_params.get("token", "")
+        try:
+            payload = signing.loads(
+                token, salt=NEWSLETTER_TOKEN_SALT, max_age=60 * 60 * 24 * 365 * 2
+            )
+            if payload.get("purpose") != "unsubscribe":
+                raise signing.BadSignature("Wrong token purpose")
+            subscriber = NewsletterSubscriber.objects.get(email=payload["email"])
+        except (signing.BadSignature, signing.SignatureExpired, KeyError, NewsletterSubscriber.DoesNotExist):
+            return Response(
+                {"status": "invalid_link", "message": "This unsubscribe link is invalid."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        subscriber.is_active = False
+        subscriber.unsubscribed_at = timezone.now()
+        subscriber.save(update_fields=["is_active", "unsubscribed_at"])
+        return Response({"status": "unsubscribed", "message": "You have been unsubscribed from STEMForge updates."})

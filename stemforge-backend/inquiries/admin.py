@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Inquiry, Lead
+from .models import Inquiry, Lead, NewsletterSubscriber
 
 
 @admin.register(Inquiry)
@@ -25,6 +25,17 @@ class LeadAdmin(admin.ModelAdmin):
     list_filter = ('source', 'email_sent', 'submitted_at')
     search_fields = ('email', 'name')
     readonly_fields = [field.name for field in Lead._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+
+@admin.register(NewsletterSubscriber)
+class NewsletterSubscriberAdmin(admin.ModelAdmin):
+    list_display = ("email", "is_confirmed", "is_active", "subscribed_at", "confirmed_at", "unsubscribed_at")
+    list_filter = ("is_confirmed", "is_active", "subscribed_at")
+    search_fields = ("email",)
+    readonly_fields = [field.name for field in NewsletterSubscriber._meta.fields]
 
     def has_add_permission(self, request):
         return False

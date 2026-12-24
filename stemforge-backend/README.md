@@ -161,3 +161,69 @@ For the spam protection in `views.py`/`serializers.py` to do anything, add a hid
 - **No authentication on the API** — it's meant to be public (anyone can submit an inquiry), protected only by the honeypot + rate limit. Don't add sensitive endpoints to this same app without adding proper auth.
 - **Rate limiting is per-server-instance** — fine for a single small deployment; if you ever scale to multiple backend instances behind a load balancer, switch to a shared cache (Redis) for the throttle to work correctly across instances.
 - **No automated tests yet** — the manual `curl` test above is a good template to turn into a real `pytest`/Django test suite if this project grows.
+
+
+## Newsletter subscriptions
+
+The footer newsletter form uses the Django API and stores addresses in the `NewsletterSubscriber` table.
+
+- `POST /api/newsletter/subscribe/` saves a pending subscription and sends a confirmation email.
+- `GET /api/newsletter/confirm/?token=...` confirms the address. Confirmation links expire after 48 hours.
+- `GET /api/newsletter/unsubscribe/?token=...` deactivates the subscription.
+- Subscriber records are visible in Django Admin under **Newsletter subscribers**.
+- Duplicate active subscriptions are handled without creating duplicate rows.
+
+The confirmation and unsubscribe links are signed by Django; keep `DJANGO_SECRET_KEY` private and stable. Newsletter email delivery uses the same SMTP settings as the inquiry notifications.
+
+## Neon and Vercel environment variables
+
+### 1. Create the Neon database
+
+Create a Neon project and database. In the Neon dashboard, open **Connect**, select the database and role, and copy the pooled connection string (the hostname typically contains `-pooler`). Keep `sslmode=require` in the URL.
+
+### 2. Add variables to the Django backend deployment
+
+In the Vercel project that deploys `stemforge-backend`, open **Settings → Environment Variables**. Add the backend variables from `.env.example`:
+
+- `DATABASE_URL` — the Neon pooled connection string.
+- `DJANGO_SECRET_KEY` — a long, random secret.
+- `DJANGO_DEBUG` — `False`.
+- `DJANGO_ALLOWED_HOSTS` — include the deployed API hostname.
+- `CORS_ALLOWED_ORIGINS` — `https://www.stemforge.co.ke,https://stemforge.co.ke`.
+- `PUBLIC_API_URL` — the public base URL of the deployed Django API, e.g. `https://api.stemforge.co.ke`.
+- `EMAIL_BACKEND` — `smtp`.
+- `EMAIL_HOST` — `smtp.zoho.com`.
+- `EMAIL_PORT` — `587`.
+- `EMAIL_USE_TLS` — `True`.
+- `EMAIL_HOST_USER` — `info@stemforge.co.ke`.
+- `EMAIL_HOST_PASSWORD` — a Zoho app-specific password.
+- `DEFAULT_FROM_EMAIL` — `STEMForge <info@stemforge.co.ke>`.
+
+Set them for Production (and Preview if needed), save, and redeploy the backend. Do not put `DATABASE_URL`, SMTP credentials or `DJANGO_SECRET_KEY` in the frontend project or in source control.
+
+### 3. Add the frontend API URL
+
+In the Vercel project that deploys the React frontend, open **Settings → Environment Variables** and add:
+
+```
+VITE_NEWSLETTER_API_URL=https://api.stemforge.co.ke/api/newsletter/subscribe/
+```
+
+Use the actual public backend URL if it differs. This value is public and is safe to expose; it contains no credentials. Redeploy the frontend after saving it.
+
+For local development, add the same variable to `frontend/.env.local` and set it to `http://127.0.0.1:8000/api/newsletter/subscribe/`. Put the Neon `DATABASE_URL` and other private values in `stemforge-backend/.env`, never in `frontend/.env.local`.
+
+### 4. Apply the database migration
+
+After the backend has access to Neon, run:
+
+```bash
+cd stemforge-backend
+python manage.py migrate
+```
+
+For a Vercel deployment, run migrations from a trusted local/CI environment using the same production `DATABASE_URL`; do not rely on Vercel's ephemeral filesystem. Then create or use a Django superuser to view subscribers at `/admin/`.
+
+### 5. Test the flow
+
+Subscribe with an email address you control. The form should say that a confirmation email has been sent. Open the email and click the confirmation link; the record should then show **confirmed** and **active** in Django Admin. Use the unsubscribe link in the welcome email to test opt-out.
