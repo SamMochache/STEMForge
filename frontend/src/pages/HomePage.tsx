@@ -1,5 +1,6 @@
 import React from 'react';
 import { Hero } from '../components/Hero';
+import { BrandStatement } from '../components/BrandStatement';
 import { Stats } from '../components/Stats';
 import { Philosophy } from '../components/Philosophy';
 import { Programs } from '../components/Programs';
@@ -13,6 +14,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <BrandStatement />
 
       {/* Low-commitment entry point for visitors not ready for a full
           inquiry yet — the "Not ready yet?" link in Hero scrolls here. */}
