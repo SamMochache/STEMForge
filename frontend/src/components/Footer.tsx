@@ -63,6 +63,7 @@ const socialLinks = [
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const [email, setEmail] = useState('');
+  const [consent, setConsent] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [subscribeMessage, setSubscribeMessage] = useState('');
@@ -77,15 +78,16 @@ export function Footer() {
       const response = await fetch(NEWSLETTER_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, consent }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(payload.message || 'We could not process your subscription. Please try again.');
       }
       setSubscribed(true);
-      setSubscribeMessage(payload.message || 'Check your inbox to confirm your subscription.');
+      setSubscribeMessage(payload.message || 'You are subscribed to STEMForge updates.');
       setEmail('');
+      setConsent(false);
     } catch (error) {
       setSubscribeError(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
     } finally {
@@ -111,12 +113,12 @@ export function Footer() {
                   <span className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
                     <CheckIcon size={16} aria-hidden="true" />
                   </span>
-                  {subscribeMessage || 'Check your inbox to confirm your subscription.'}
+                  {subscribeMessage || 'You are subscribed to STEMForge updates.'}
                 </p>
               ) : (
                 <form
                   onSubmit={handleSubscribe}
-                  className="flex flex-col sm:flex-row gap-2 w-full"
+                  className="flex flex-col gap-3 w-full"
                 >
                   <label htmlFor="footer-email" className="sr-only">
                     Email address
@@ -128,12 +130,16 @@ export function Footer() {
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="your@email.com"
-                    className="flex-1 min-w-0 w-full bg-neutral-800 border border-neutral-700 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full bg-neutral-800 border border-neutral-700 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 transition-colors"
                   />
+                  <label className="flex items-start gap-3 text-xs leading-relaxed text-neutral-400 cursor-pointer">
+                    <input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 h-4 w-4 flex-shrink-0 accent-blue-600" />
+                    <span>I agree to receive occasional STEMForge news, programme updates, learning resources and opportunities by email. I can unsubscribe at any time.</span>
+                  </label>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex-shrink-0 bg-blue-600 hover:bg-blue-700 px-6 py-3 transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="self-start bg-blue-600 hover:bg-blue-700 px-6 py-3 transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
                     <span className="text-sm tracking-wide">{submitting ? 'Submitting…' : 'Subscribe'}</span>
                     <ArrowRightIcon size={14} aria-hidden="true" />

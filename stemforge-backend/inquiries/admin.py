@@ -32,8 +32,8 @@ class LeadAdmin(admin.ModelAdmin):
 
 @admin.register(NewsletterSubscriber)
 class NewsletterSubscriberAdmin(admin.ModelAdmin):
-    list_display = ("email", "is_confirmed", "is_active", "subscribed_at", "confirmed_at", "unsubscribed_at")
-    list_filter = ("is_confirmed", "is_active", "subscribed_at")
+    list_display = ("email", "is_confirmed", "is_active", "subscribed_at", "confirmed_at", "consent_at", "unsubscribed_at")
+    list_filter = ("is_confirmed", "is_active", "subscribed_at", "consent_at")
     search_fields = ("email",)
     readonly_fields = [field.name for field in NewsletterSubscriber._meta.fields]
 

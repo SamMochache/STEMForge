@@ -28,6 +28,8 @@ import { ReportAbusePage } from './pages/ReportAbusePage';
 import { SitemapPage } from './pages/SitemapPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { Seo } from './components/Seo';
+import { NewsletterUnsubscribePage } from './pages/NewsletterUnsubscribePage';
+import { NewsletterStatusPage } from './pages/NewsletterStatusPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -71,6 +73,8 @@ function AppContent() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/cookies" element={<CookiesPage />} />
           <Route path="/report-abuse" element={<ReportAbusePage />} />
+          <Route path="/newsletter/unsubscribe" element={<NewsletterUnsubscribePage />} />
+          <Route path="/newsletter/status" element={<NewsletterStatusPage />} />
           <Route path="/report" element={<Navigate to="/report-abuse" replace />} />
           <Route path="/sitemap" element={<SitemapPage />} />
           <Route path="*" element={<NotFoundPage />} />
