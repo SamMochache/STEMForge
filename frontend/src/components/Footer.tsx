@@ -140,7 +140,6 @@ export function Footer() {
                   </button>
                 </form>
                 {subscribeError && <p role="alert" className="mt-3 text-sm text-red-400">{subscribeError}</p>}
-              }
             </div>
           </div>
         </div>
