@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react';\n\nconst NEWSLETTER_API_URL = import.meta.env.VITE_NEWSLETTER_API_URL || 'http://127.0.0.1:8000/api/newsletter/subscribe/';
 import { Link } from 'react-router-dom';
 import {
   MailIcon,
@@ -61,7 +61,7 @@ const socialLinks = [
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribed, setSubscribed] = useState(false);\n  const [submitting, setSubmitting] = useState(false);\n  const [subscribeMessage, setSubscribeMessage] = useState('');\n  const [subscribeError, setSubscribeError] = useState('');
 
   const handleSubscribe = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -87,7 +87,7 @@ export function Footer() {
                   <span className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
                     <CheckIcon size={16} aria-hidden="true" />
                   </span>
-                  Thank you — you&apos;re on the list.
+                  {subscribeMessage || 'Check your inbox to confirm your subscription.'}
                 </p> :
 
               <form
@@ -110,7 +110,7 @@ export function Footer() {
                   type="submit"
                   className="flex-shrink-0 bg-blue-600 hover:bg-blue-700 px-6 py-3 transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
                   
-                    <span className="text-sm tracking-wide">Subscribe</span>
+                    <span className="text-sm tracking-wide">{submitting ? 'Submitting…' : 'Subscribe'}</span>
                     <ArrowRightIcon size={14} aria-hidden="true" />
                   </button>
                 </form>
