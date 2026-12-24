@@ -26,6 +26,8 @@
     { "source": "/privacy", "destination": "/index.html" },
     { "source": "/cookies", "destination": "/index.html" },
     { "source": "/report-abuse", "destination": "/index.html" },
+    { "source": "/newsletter/unsubscribe", "destination": "/index.html" },
+    { "source": "/newsletter/status", "destination": "/index.html" },
     { "source": "/sitemap", "destination": "/index.html" }
   ],
   "redirects": [
