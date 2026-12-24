@@ -163,10 +163,10 @@ export function Footer() {
                 <div className="flex items-center gap-3">
                   <MailIcon size={14} className="flex-shrink-0 text-blue-500" aria-hidden="true" />
                   <a
-                    href="mailto:admissions@stemforge.co.ke"
+                    href="mailto:info@stemforge.co.ke"
                     className="hover:text-white transition-colors text-xs break-all">
                     
-                    admissions@stemforge.co.ke
+                    info@stemforge.co.ke
                   </a>
                 </div>
               </address>
