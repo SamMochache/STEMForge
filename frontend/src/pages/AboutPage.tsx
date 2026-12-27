@@ -2,11 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRightIcon,
-  ZapIcon,
-  ShieldIcon,
-  HeartIcon,
-  RocketIcon,
-  AwardIcon } from
+} from
 'lucide-react';
 
 const VALUES = [
@@ -239,41 +235,38 @@ export function AboutPage() {
         </section>
 
         {/* Differentiators */}
-        <section className="mb-14 sm:mb-24">
-          <p className="text-xs sm:text-sm tracking-widest uppercase text-neutral-400 dark:text-neutral-500 mb-4">
-            The STEMForge Difference
-          </p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-neutral-900 dark:text-neutral-50 mb-8 sm:mb-12">
-            Why Partner With Us
-          </h2>
-
-          <div className="space-y-4">
-            {DIFFERENTIATORS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="group flex items-start gap-4 sm:gap-6 p-5 sm:p-6 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-900 dark:hover:border-neutral-100 transition-colors">
-                  
-                  <div className="w-12 h-12 bg-neutral-100 dark:bg-neutral-900 group-hover:bg-neutral-900 dark:group-hover:bg-neutral-100 flex items-center justify-center transition-colors flex-shrink-0">
-                    <Icon
-                      size={20}
-                      aria-hidden="true"
-                      className="text-neutral-400 dark:text-neutral-500 group-hover:text-white dark:group-hover:text-neutral-900 transition-colors" />
-                    
-                  </div>
-                  <div>
-                    <h3 className="text-base sm:text-lg font-light text-neutral-900 dark:text-neutral-50 mb-1 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-neutral-500 dark:text-neutral-400 text-sm font-light leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>);
-
-            })}
+        <section className="about-difference mb-14 sm:mb-24">
+          <div className="about-difference__intro">
+            <div>
+              <p className="text-xs sm:text-sm tracking-widest uppercase text-neutral-400 dark:text-neutral-500 mb-4">
+                The STEMForge Difference
+              </p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-neutral-900 dark:text-neutral-50">
+                Why Partner With Us<span className="about-values__period">.</span>
+              </h2>
+            </div>
+            <p className="about-difference__aside text-neutral-500 dark:text-neutral-400 font-light leading-relaxed">
+              A practical, school-centred approach that turns technology education into visible student progress.
+            </p>
           </div>
+
+          <div className="about-difference__list">
+            {DIFFERENTIATORS.map((item, i) => (
+              <article
+                key={item.title}
+                className="about-difference__item"
+                style={{ '--difference-index': i } as React.CSSProperties}
+              >
+                <span className="about-difference__number" aria-hidden="true">0{i + 1}</span>
+                <div className="about-difference__copy">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+                <span className="about-difference__mark" aria-hidden="true">↗</span>
+              </article>
+            ))}
+          </div>
+          <p className="about-difference__footnote">Designed around learners. Delivered with schools.</p>
         </section>
 
         {/* Milestones */}
