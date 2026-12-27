@@ -2,10 +2,6 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRightIcon,
-  TargetIcon,
-  LightbulbIcon,
-  UsersIcon,
-  GlobeIcon,
   ZapIcon,
   ShieldIcon,
   HeartIcon,
@@ -15,15 +11,13 @@ import {
 
 const VALUES = [
 {
-  icon: TargetIcon,
   title: 'Innovation',
   description:
   'We believe technology should be built, not just consumed. Students learn by making practical projects, from code and robotics builds to AI-supported prototypes.',
   detail:
-  'Our curriculum is project-first. Theory serves practice, not the other way around. Students don\u2019t learn about Python; they deploy applications. They don\u2019t study robotics; they build autonomous systems.'
+  'Our curriculum is project-first. Theory serves practice, not the other way around. Students don’t learn about Python; they deploy applications. They don’t study robotics; they build autonomous systems.'
 },
 {
-  icon: LightbulbIcon,
   title: 'Entrepreneurship',
   description:
   'Students explore how ideas become useful products and services through basic business planning, testing and presentation.',
@@ -31,15 +25,13 @@ const VALUES = [
   'Students launch micro-ventures with actual market validation. They learn that failure is data, that iteration is strategy, and that the best business plans are the ones that survive contact with reality.'
 },
 {
-  icon: UsersIcon,
   title: 'Partnership',
   description:
-  'We don\u2019t replace schools—we empower them. Our success is measured by your students\u2019 outcomes.',
+  'We don’t replace schools—we empower them. Our success is measured by your students’ outcomes.',
   detail:
   'We integrate into your timetable, train alongside your teachers, and report to your leadership. We are guests in your institution, and we act like it.'
 },
 {
-  icon: GlobeIcon,
   title: 'Human Flourishing',
   description:
   'We connect innovation to freedom, progress to property rights, and prosperity to voluntary cooperation.',
@@ -188,79 +180,62 @@ export function AboutPage() {
         </section>
 
         {/* Core values */}
-        <section className="mb-14 sm:mb-24">
-          <p className="text-xs sm:text-sm tracking-widest uppercase text-neutral-400 dark:text-neutral-500 mb-4">
-            Core Values
-          </p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-neutral-900 dark:text-neutral-50 mb-8 sm:mb-12">
-            What We Stand For
-          </h2>
+        <section className="about-values mb-14 sm:mb-24">
+          <div className="about-values__intro">
+            <div>
+              <p className="text-xs sm:text-sm tracking-widest uppercase text-neutral-400 dark:text-neutral-500 mb-4">
+                Core Values
+              </p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-neutral-900 dark:text-neutral-50">
+                What We Stand For<span className="about-values__period">.</span>
+              </h2>
+            </div>
+            <p className="about-values__aside text-neutral-500 dark:text-neutral-400 font-light leading-relaxed">
+              The principles behind how we teach, build and work alongside schools.
+            </p>
+          </div>
 
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="about-values__list">
             {VALUES.map((value, i) => {
-              const Icon = value.icon;
               const isActive = activeValue === i;
-
               return (
-                <button
+                <article
                   key={value.title}
-                  type="button"
-                  onClick={() => setActiveValue(isActive ? null : i)}
-                  aria-expanded={isActive}
-                  className={`text-left p-6 sm:p-8 border transition-colors duration-300 ${
-                  isActive ?
-                  'border-neutral-900 bg-neutral-900 text-white' :
-                  'border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600'}`
-                  }>
-                  
-                  <div className="flex items-start justify-between mb-4">
-                    <Icon
-                      size={28}
-                      aria-hidden="true"
-                      className={isActive ? 'text-white/60' : 'text-neutral-400 dark:text-neutral-500'} />
-                    
-                    <span
-                      className={`text-xs ${
-                      isActive ? 'text-white/40' : 'text-neutral-300 dark:text-neutral-600'}`
-                      }>
-                      
-                      0{i + 1}
+                  className={`about-value ${isActive ? 'is-active' : ''}`}
+                  style={{ '--value-index': i } as React.CSSProperties}
+                >
+                  <button
+                    type="button"
+                    className="about-value__trigger"
+                    onClick={() => setActiveValue(isActive ? null : i)}
+                    aria-expanded={isActive}
+                    aria-controls={`about-value-detail-${i}`}
+                  >
+                    <span className="about-value__number" aria-hidden="true">0{i + 1}</span>
+                    <span className="about-value__copy">
+                      <span className="about-value__title">{value.title}</span>
+                      <span className="about-value__description">{value.description}</span>
                     </span>
-                  </div>
-                  <h3
-                    className={`text-lg sm:text-xl font-light mb-2 ${
-                    isActive ? 'text-white' : 'text-neutral-900 dark:text-neutral-50'}`
-                    }>
-                    
-                    {value.title}
-                  </h3>
-                  <p
-                    className={`text-sm font-light leading-relaxed ${
-                    isActive ? 'text-white/80' : 'text-neutral-600 dark:text-neutral-400'}`
-                    }>
-                    
-                    {value.description}
-                  </p>
-
-                  {isActive &&
-                  <div className="mt-4 pt-4 border-t border-white/10">
-                      <p className="text-sm text-white/70 font-light leading-relaxed">
-                        {value.detail}
-                      </p>
-                    </div>
-                  }
-
+                    <span className="about-value__action" aria-hidden="true">
+                      <span>{isActive ? 'Close' : 'Explore'}</span>
+                      <span className="about-value__arrow">↗</span>
+                    </span>
+                  </button>
                   <div
-                    className={`mt-4 text-xs tracking-widest uppercase ${
-                    isActive ? 'text-white/40' : 'text-neutral-400 dark:text-neutral-500'}`
-                    }>
-                    
-                    {isActive ? 'Tap to close' : 'Tap to expand'}
+                    id={`about-value-detail-${i}`}
+                    className="about-value__detail"
+                    aria-hidden={!isActive}
+                  >
+                    <div className="about-value__detail-inner">
+                      <span className="about-value__detail-label">THE PRINCIPLE IN PRACTICE</span>
+                      <p>{value.detail}</p>
+                    </div>
                   </div>
-                </button>);
-
+                </article>
+              );
             })}
           </div>
+          <p className="about-values__footnote">Four principles. One approach to learning.</p>
         </section>
 
         {/* Differentiators */}
