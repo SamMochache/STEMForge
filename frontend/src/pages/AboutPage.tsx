@@ -2,8 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRightIcon,
-} from
-'lucide-react';
+  ZapIcon,
+  RocketIcon,
+  ShieldIcon,
+  HeartIcon,
+  AwardIcon,
+} from 'lucide-react';
 
 const VALUES = [
 {
