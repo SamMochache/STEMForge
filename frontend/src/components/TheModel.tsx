@@ -50,7 +50,7 @@ export function TheModel() {
         <div className="mb-12 sm:mb-16 rounded-lg overflow-hidden bg-neutral-900">
           <video
             className="w-full h-auto block"
-            src="/discover-our-approach.mp4"
+            src="/STEMForge_Brand_Film.mp4"
             poster="/discover-our-approach-poster.png"
             controls
             playsInline
