@@ -361,7 +361,7 @@ Each phrase below has one primary destination. The destination page should satis
 | 157 | AI literacy Nairobi | `/programs/ai-literacy` |
 | 158 | programming classes Nairobi | `/programs/coding-development` |
 | 159 | technology education Nairobi | `/programs` |
-| 160 | STEM training Kenya | `/resources` |
+| 160 | STEM training Kenya | `/programs` |
 | 161 | coding training Kenya | `/programs/coding-development` |
 | 162 | robotics training Kenya | `/programs/robotics-physical-computing` |
 | 163 | AI training Kenya | `/programs/ai-literacy` |
