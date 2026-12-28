@@ -29,13 +29,27 @@ export function ProgramsPage() {
             Solutions
           </p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-light text-neutral-900 dark:text-neutral-50 leading-tight mb-4">
-            Four pillars for future-ready schools
+            Coding, AI, Robotics & STEM Programmes for Schools in Kenya
           </h1>
           <p className="text-neutral-600 dark:text-neutral-400 font-light leading-relaxed text-base sm:text-lg">
             Delivered in-school by trained facilitators. AI-assisted learning, assessment rubrics,
             and progress dashboards included.
           </p>
         </div>
+
+        {/* Keep every programme destination visible and crawlable, independent of accordion state. */}
+        <nav aria-label="Explore STEMForge school programmes" className="mb-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {programs.map((program) => (
+            <Link
+              key={program.slug}
+              to={`/programs/${program.slug}`}
+              className="group flex items-center justify-between gap-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 px-4 py-4 text-sm text-neutral-700 dark:text-neutral-200 hover:border-neutral-500 dark:hover:border-neutral-500 transition-colors"
+            >
+              <span>{program.title}</span>
+              <ArrowUpRightIcon size={15} aria-hidden="true" className="shrink-0 text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white" />
+            </Link>
+          ))}
+        </nav>
 
         {/* Solutions list */}
         <div className="space-y-4 sm:space-y-6">
