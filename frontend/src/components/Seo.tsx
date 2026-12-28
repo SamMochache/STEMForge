@@ -25,10 +25,10 @@ const routeMeta: Record<string, { title: string; description: string }> = {
 };
 
 const programMeta: Record<string, { title: string; description: string }> = {
-  'ai-literacy': { title: 'AI Literacy & Artificial Intelligence for Schools | STEMForge', description: 'A practical AI literacy programme for students aged 14–18. Explore generative AI, prompt engineering, data literacy, responsible AI and prototype development.' },
-  'coding-development': { title: 'Coding & Software Development for Students | STEMForge Kenya', description: 'Build practical programming skills through Python, web development, full-stack coding, version control and deployable software projects for students.' },
-  'robotics-physical-computing': { title: 'Robotics, Arduino & Physical Computing for Schools | STEMForge', description: 'Hands-on robotics education using Arduino, microcontrollers, sensors, automation and prototyping. Students build and test working robotic systems.' },
-  'innovation-entrepreneurship': { title: 'Innovation & Entrepreneurship Programme for Students | STEMForge', description: 'Students practise design thinking, business model validation, customer discovery and venture creation through practical entrepreneurship projects.' }
+  'ai-literacy': { title: 'AI Literacy Programme for Schools in Kenya | STEMForge', description: 'A practical AI literacy programme for Kenyan schools. Students aged 14–18 explore generative AI, prompt engineering, data literacy, responsible AI and prototype development.' },
+  'coding-development': { title: 'Coding & Python Programmes for Students in Kenya | STEMForge', description: 'School-based coding programmes in Kenya covering Python, web development, JavaScript, full-stack development, version control and deployable software projects.' },
+  'robotics-physical-computing': { title: 'Robotics Programme for Schools in Kenya | STEMForge', description: 'Hands-on robotics education in Kenya using Arduino, microcontrollers, electronics, sensors and automation. Students build and test working robotic systems.' },
+  'innovation-entrepreneurship': { title: 'Entrepreneurship Education Programme for Schools | STEMForge', description: 'Practical entrepreneurship education for students in Kenya, covering design thinking, business model validation, customer discovery and venture creation.' }
 };
 
 export function getSeoMetadata(pathname: string) {
@@ -43,7 +43,7 @@ export function getSeoMetadata(pathname: string) {
     : post
       ? { title: post.title + ' | STEMForge Journal', description: post.excerpt }
       : routeMeta[path] || { title: 'Page Not Found | STEMForge', description: 'The requested STEMForge page could not be found.' };
-  const url = SITE_URL + (path === '/' ? '' : path);
+  const url = SITE_URL + (path === '/' ? '/' : path);
 
   const organization = {
     '@type': 'Organization',
