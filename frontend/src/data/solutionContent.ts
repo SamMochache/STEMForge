@@ -56,7 +56,7 @@ export const solutionContent: Record<string, SolutionContent> = {
   },
   'coding-development': {
     overview:
-    'STEMForge's coding programme for schools in Kenya introduces students to Python programming, web development and full-stack software projects. This practical coding pathway for secondary school students develops programming skills, version control and a portfolio of deployable applications.',
+    'STEMForge’s coding programme for schools in Kenya introduces students to Python programming, web development and full-stack software projects. This practical coding pathway for secondary school students develops programming skills, version control and a portfolio of deployable applications.',
     whatYouGet: [
     'CBC-aligned coding curriculum',
     'Cloud-based development environments',
@@ -101,7 +101,7 @@ export const solutionContent: Record<string, SolutionContent> = {
   },
   'robotics-physical-computing': {
     overview:
-    'STEMForge's robotics programme for schools in Kenya gives students practical experience in robotics, Arduino programming, electronics, sensors and automation. Delivered through hands-on projects, the programme introduces physical computing and helps students design, build and programme working robotic systems.',
+    'STEMForge’s robotics programme for schools in Kenya gives students practical experience in robotics, Arduino programming, electronics, sensors and automation. Delivered through hands-on projects, the programme introduces physical computing and helps students design, build and programme working robotic systems.',
     whatYouGet: [
     'Arduino and sensor kits for each student',
     'Mechanical prototyping materials',
@@ -146,7 +146,7 @@ export const solutionContent: Record<string, SolutionContent> = {
   },
   'innovation-entrepreneurship': {
     overview:
-    'STEMForge's entrepreneurship programme for schools in Kenya introduces students to innovation, design thinking, customer discovery and business model validation. Students work on practical ventures, test ideas with real customers and learn how to turn problems into viable solutions.',
+    'STEMForge’s entrepreneurship programme for schools in Kenya introduces students to innovation, design thinking, customer discovery and business model validation. Students work on practical ventures, test ideas with real customers and learn how to turn problems into viable solutions.',
     whatYouGet: [
     'Venture creation framework and curriculum',
     'Mentor network of Kenyan founders and investors',
