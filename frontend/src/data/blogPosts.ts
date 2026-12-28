@@ -21,6 +21,7 @@ export const blogPosts: BlogPost[] = [
 <blockquote>The question is not whether to teach AI. It is whether to teach it as a tool to use or as a medium to build in.</blockquote>
 <h2>What This Looks Like in Practice</h2>
 <p>At STEMForge, AI literacy means students build functioning AI prototypes within their first term. They train models, evaluate outputs, and present their work to real audiences. The theory is embedded in the practice—not delivered before it.</p>
+<p>Schools exploring a structured <a href="/programs/ai-literacy">AI literacy programme for students</a> can learn about the curriculum, responsible AI learning outcomes and in-school delivery on our programme page.</p>
 `
 },
 {
@@ -42,6 +43,7 @@ export const blogPosts: BlogPost[] = [
 <blockquote>These are not lessons about entrepreneurship. They are experiences of it. The difference in learning is profound.</blockquote>
 <h2>The Role of the School</h2>
 <p>For schools partnering with STEMForge, this model requires one commitment: make space for students to try and fail in a structured environment. The facilitators handle the framework. The school provides the time, the space, and the belief that failure is part of the curriculum.</p>
+<p>Explore our <a href="/programs/innovation-entrepreneurship">entrepreneurship education programme for schools</a> to see how students move from problem discovery to customer validation and venture creation.</p>
 `
 },
 {

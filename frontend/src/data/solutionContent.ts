@@ -10,7 +10,7 @@ export interface SolutionContent {
 export const solutionContent: Record<string, SolutionContent> = {
   'ai-literacy': {
     overview:
-    "Students don't just learn about AI—they build with it. This solution integrates generative tools, data literacy, and ethical evaluation into a cohesive learning experience. By the end of the term, every student has trained a model, evaluated its outputs for bias, and designed a human-centered application.",
+    "STEMForge delivers an AI literacy programme for schools in Kenya, helping students aged 14–18 build with artificial intelligence, evaluate its outputs critically, and use it responsibly. The programme combines generative AI tools, prompt engineering, data literacy and ethical evaluation in a practical learning experience. By the end of the term, every student has trained a model, evaluated its outputs for bias, and designed a human-centered application.",
     whatYouGet: [
     'Curriculum aligned with CBC Science & Technology strand',
     'AI-assisted learning platform access',
@@ -56,7 +56,7 @@ export const solutionContent: Record<string, SolutionContent> = {
   },
   'coding-development': {
     overview:
-    'A progressive pathway from Python fundamentals to deployable full-stack applications. Students write production-quality code, use version control, and build a professional portfolio that demonstrates real capability—not just completion.',
+    'STEMForge’s coding programme for schools in Kenya introduces students to Python programming, web development and full-stack software projects. This practical coding pathway for secondary school students develops programming skills, version control and a portfolio of deployable applications.',
     whatYouGet: [
     'CBC-aligned coding curriculum',
     'Cloud-based development environments',
@@ -101,7 +101,7 @@ export const solutionContent: Record<string, SolutionContent> = {
   },
   'robotics-physical-computing': {
     overview:
-    'Hands-on engineering from first principles. Students program microcontrollers, integrate sensors, and build autonomous systems. Every student leaves with a functioning robot they designed, built, and programmed—not a kit they assembled.',
+    'STEMForge’s robotics programme for schools in Kenya gives students practical experience in robotics, Arduino programming, electronics, sensors and automation. Delivered through hands-on projects, the programme introduces physical computing and helps students design, build and programme working robotic systems.',
     whatYouGet: [
     'Arduino and sensor kits for each student',
     'Mechanical prototyping materials',
@@ -146,7 +146,7 @@ export const solutionContent: Record<string, SolutionContent> = {
   },
   'innovation-entrepreneurship': {
     overview:
-    'Entrepreneurship as pedagogy, not just a subject. Students identify real problems, validate solutions with actual customers, and launch micro-ventures with revenue. The venture is the curriculum—not a project at the end of it.',
+    'STEMForge’s entrepreneurship programme for schools in Kenya introduces students to innovation, design thinking, customer discovery and business model validation. Students work on practical ventures, test ideas with real customers and learn how to turn problems into viable solutions.',
     whatYouGet: [
     'Venture creation framework and curriculum',
     'Mentor network of Kenyan founders and investors',
