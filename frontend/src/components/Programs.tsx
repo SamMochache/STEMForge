@@ -39,6 +39,20 @@ export function Programs() {
           </p>
         </div>
 
+        {/* Permanent links make all four programme pages discoverable without opening an accordion. */}
+        <nav aria-label="Explore STEMForge programmes" className="mb-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {programs.map((program) => (
+            <Link
+              key={program.slug}
+              to={`/programs/${program.slug}`}
+              className="group flex items-center justify-between gap-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 px-4 py-4 text-sm text-neutral-700 dark:text-neutral-200 hover:border-neutral-500 dark:hover:border-neutral-500 transition-colors"
+            >
+              <span>{program.title}</span>
+              <ArrowUpRightIcon size={15} aria-hidden="true" className="shrink-0 text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white" />
+            </Link>
+          ))}
+        </nav>
+
         <div className="border-t border-neutral-200 dark:border-neutral-800">
           {pillars.map((pillar, i) =>
           <div key={pillar.id} className="border-b border-neutral-200 dark:border-neutral-800">
